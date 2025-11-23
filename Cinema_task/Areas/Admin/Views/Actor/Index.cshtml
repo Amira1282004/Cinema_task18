@@ -1,0 +1,45 @@
+﻿@model List<Cinema_task.Models.Actor>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>All Actors</h2>
+        <a asp-area="Admin" asp-controller="Actor" asp-action="Create" class="btn btn-success">Add New Actor</a>
+    </div>
+
+    <table class="table table-striped text-center align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Image</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                foreach (var actor in Model)
+                {
+                    <tr>
+                        <td>@actor.Id</td>
+                        <td>@actor.Name</td>
+                        <td>
+                            <img src="~/images/@actor.Image" style="width:60px;height:60px;border-radius:6px;" alt="@actor.Name" />
+                        </td>
+                        <td style="max-width:300px;white-space:pre-wrap;text-align:left;">@actor.Description</td>
+                        <td>
+                            <a asp-area="Admin" asp-controller="Actor" asp-action="Edit" asp-route-id="@actor.Id" class="btn btn-warning btn-sm">Edit</a>
+                            <a asp-area="Admin" asp-controller="Actor" asp-action="Delete" asp-route-id="@actor.Id"
+                               class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?');">Delete</a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr><td colspan="5">No actors found.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>

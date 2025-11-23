@@ -1,0 +1,42 @@
+﻿@model Cinema_task.Models.Actor
+
+<div class="container mt-4">
+    <h2>Edit Actor</h2>
+
+    <form asp-area="Admin" asp-controller="Actor" asp-action="Edit" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="Id" value="@Model.Id" />
+
+        <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input class="form-control" name="Name" value="@Model.Name" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" name="Description" rows="4">@Model.Description</textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Image</label>
+            <input type="file" class="form-control" name="file" accept="image/*" onchange="previewImage(event)" />
+        </div>
+
+        <div class="mb-3">
+            <img id="preview" src="~/images/@Model.Image" style="max-width:200px;border:1px solid #ccc;padding:5px;border-radius:8px;" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Update</button>
+    </form>
+</div>
+
+<script>
+    function previewImage(event) {
+        const input = event.target;
+        const preview = document.getElementById('preview');
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function (e) { preview.src = e.target.result; }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+</script>
